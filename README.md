@@ -7,9 +7,9 @@
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Vercel](https://img.shields.io/badge/deploy-vercel-black)
 
-## 📖 什么是"摸鱼逻辑"？(The "Moyu" Logic)
+## 📖 什么是"摸鱼"？(The "Moyu" Logic)
 
-**"Moyu" (摸鱼)** 指在工作时间偷懒。但 Specter Words 让你的摸鱼变得有意义。
+**"Moyu" (摸鱼)** 指在工作时间偷懒。但 Specter Words 是利用摸鱼甚至全部闲暇的工作时间背单词，毕竟背单词这种消耗体力的活动，谁也不会用下班时间去做，毕竟上班的时间是最多的，下班的时间是自己的。
 
 我们深知在开放式办公室背单词的尴尬。打开一个花原本背单词软件？太显眼了。
 Specter Words 的核心设计哲学是 **"Camouflage" (伪装)**：
