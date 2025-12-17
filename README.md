@@ -1,7 +1,7 @@
 # Specter Words 6000 (Moyu Words) 👻
 
 > **隐蔽、高效、极客风的单词记忆工具。在代码中寻找诗意，在摸鱼中悄悄进步。**
->
+
 > **Stealthy, efficient, geek-style vocabulary tool. Find poetry in code, and improve while slacking off.**
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
