@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { WordData } from '@/lib/parser';
 import { cn } from '@/lib/utils';
-import { X, Sun, Moon, Bug } from 'lucide-react';
+import { X, Sun, Moon, Bug, Volume2 } from 'lucide-react';
 
 interface StealthViewProps {
     words: WordData[];
@@ -17,10 +17,12 @@ interface StealthViewProps {
     isFavorite: (id: number) => boolean;
     showFavoritesOnly: boolean;
     setShowFavoritesOnly: (show: boolean) => void;
+    playAudio: (word: string, id: number) => void;
+    playingWordId: number | null;
 }
 
 export function StealthView({
-    words, currentPage, totalPages, onPageChange, onExit, searchQuery, setSearchQuery, toggleFavorite, isFavorite, showFavoritesOnly, setShowFavoritesOnly
+    words, currentPage, totalPages, onPageChange, onExit, searchQuery, setSearchQuery, toggleFavorite, isFavorite, showFavoritesOnly, setShowFavoritesOnly, playAudio, playingWordId
 }: StealthViewProps) {
     const [isLight, setIsLight] = useState(false);
 
@@ -92,6 +94,16 @@ export function StealthView({
                             {/* Content */}
                             <div className="flex flex-1 gap-2 items-baseline whitespace-nowrap overflow-hidden">
                                 <span className={cn("font-bold", cKeyword)}>{word.word}</span>
+                                <button
+                                    onClick={(e) => { e.stopPropagation(); playAudio(word.word, word.id); }}
+                                    className={cn(
+                                        "opacity-0 group-hover:opacity-100 transition-opacity p-0.5 hover:scale-110",
+                                        playingWordId === word.id && "opacity-100 text-blue-400 animate-pulse"
+                                    )}
+                                    title="Play pronunciation"
+                                >
+                                    <Volume2 className="w-3 h-3" />
+                                </button>
                                 {word.phonetic && <span className={cn("text-xs", cComment)}>[{word.phonetic}]</span>}
                                 <span className={cn("text-xs italic", cType)}>{word.pos}</span>
                                 <span className={cString}>&quot;{word.meaning}&quot;</span>

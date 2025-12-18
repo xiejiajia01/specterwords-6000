@@ -15,6 +15,7 @@ import {
     Star,
     Bookmark,
     Search,
+    Volume2,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -41,6 +42,8 @@ export function WordDisplay({ words }: WordDisplayProps) {
     const [isMenuOpen, setIsMenuOpen] = React.useState(false);
     const [showFavoritesOnly, setShowFavoritesOnly] = React.useState(false);
     const [currentPage, setCurrentPage] = React.useState(0);
+    const [playingWordId, setPlayingWordId] = React.useState<number | null>(null);
+    const [selectedVoice, setSelectedVoice] = React.useState<'male' | 'female'>('female'); // Voice preference
 
     // Filter logic
     const filteredWords = React.useMemo(() => {
@@ -81,6 +84,30 @@ export function WordDisplay({ words }: WordDisplayProps) {
         }
     };
 
+    // Audio playback function
+    const playAudio = async (word: string, id: number) => {
+        try {
+            setPlayingWordId(id);
+
+            // Use local API route to bypass CORS
+            const apiUrl = `/api/tts?text=${encodeURIComponent(word)}&voice=${selectedVoice}`;
+            const audio = new Audio(apiUrl);
+
+            audio.onended = () => {
+                setPlayingWordId(null);
+            };
+            audio.onerror = (e) => {
+                console.error('Failed to play audio for:', word, e);
+                setPlayingWordId(null);
+            };
+
+            await audio.play();
+        } catch (error) {
+            console.error('Error playing audio:', error);
+            setPlayingWordId(null);
+        }
+    };
+
     // Keyboard
     React.useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
@@ -116,6 +143,8 @@ export function WordDisplay({ words }: WordDisplayProps) {
                 isFavorite={isFavorite}
                 showFavoritesOnly={showFavoritesOnly}
                 setShowFavoritesOnly={setShowFavoritesOnly}
+                playAudio={playAudio}
+                playingWordId={playingWordId}
             />
         );
     }
@@ -165,9 +194,21 @@ export function WordDisplay({ words }: WordDisplayProps) {
                                     {word.id}
                                 </span>
 
-                                <span className="font-bold text-xl mt-2 mb-1">
-                                    {word.word}
-                                </span>
+                                <div className="flex items-center gap-2 mt-2 mb-1">
+                                    <span className="font-bold text-xl">
+                                        {word.word}
+                                    </span>
+                                    <button
+                                        onClick={(e) => { e.stopPropagation(); playAudio(word.word, word.id); }}
+                                        className={cn(
+                                            "p-1 hover:scale-110 transition-transform",
+                                            playingWordId === word.id && "text-blue-500 animate-pulse"
+                                        )}
+                                        title="Play pronunciation"
+                                    >
+                                        <Volume2 className="w-4 h-4" />
+                                    </button>
+                                </div>
 
                                 {word.phonetic && (
                                     <span className="text-xs text-muted-foreground font-mono opacity-50 mb-1">
@@ -276,6 +317,16 @@ export function WordDisplay({ words }: WordDisplayProps) {
                                 <button onClick={() => setTheme('light')} className={cn("p-2 rounded-md hover:bg-accent flex justify-center", theme === 'light' && "bg-accent shadow-sm")} title="Light"><Sun className="w-4 h-4" /></button>
                                 <button onClick={() => setTheme('dark')} className={cn("p-2 rounded-md hover:bg-accent flex justify-center", theme === 'dark' && "bg-accent shadow-sm")} title="Dark"><Moon className="w-4 h-4" /></button>
                                 <button onClick={() => setTheme('stealth')} className={cn("p-2 rounded-md hover:bg-accent flex justify-center", theme === 'stealth' && "bg-accent shadow-sm")} title="Stealth"><Monitor className="w-4 h-4" /></button>
+                            </div>
+
+                            <div className="text-xs text-muted-foreground my-2 border-t pt-2">Voice</div>
+                            <div className="grid grid-cols-2 gap-1">
+                                <button onClick={() => setSelectedVoice('female')} className={cn("p-2 rounded-md hover:bg-accent text-xs flex items-center justify-center gap-1", selectedVoice === 'female' && "bg-accent shadow-sm font-bold")} title="Female Voice">
+                                    <span>♀</span><span>Female</span>
+                                </button>
+                                <button onClick={() => setSelectedVoice('male')} className={cn("p-2 rounded-md hover:bg-accent text-xs flex items-center justify-center gap-1", selectedVoice === 'male' && "bg-accent shadow-sm font-bold")} title="Male Voice">
+                                    <span>♂</span><span>Male</span>
+                                </button>
                             </div>
                         </motion.div>
                     )}
