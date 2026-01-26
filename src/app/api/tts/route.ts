@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
 
     try {
         // Call the external TTS API with proper authentication
-        const apiUrl = `https://ms-ra-forwarder88.vercel.app/api/text-to-speech?voice=${encodeURIComponent(voiceName)}&volume=100&pitch=0&personality=undefined&rate=0&text=${encodeURIComponent(text)}`;
+        const apiUrl = `https://ms-ra-forwarder-1-gamma.vercel.app/api/text-to-speech?voice=${encodeURIComponent(voiceName)}&volume=100&pitch=0&personality=undefined&rate=0&text=${encodeURIComponent(text)}`;
 
         const response = await fetch(apiUrl, {
             headers: {
